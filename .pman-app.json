@@ -1,0 +1,11 @@
+{
+  "name": "LatvijasTalrunis",
+  "language": "php",
+  "framework": "laravel",
+  "port": 7766,
+  "image_name": "pman-latvijastalrunis:latest",
+  "container_name": "pman-latvijastalrunis-dev",
+  "compose_file": "C:\\VBC\\projects\\antiAtrophy\\pmanStorage\\apps\\LatvijasTalrunis\\docker-compose.yml",
+  "compose_service": "app",
+  "project_dir": "C:\\VBC\\projects\\antiAtrophy\\pmanStorage\\apps\\LatvijasTalrunis"
+}

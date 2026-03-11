@@ -1,0 +1,217 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Number to Textual Format MicroService",
+    "version": "1.0.0",
+    "description": "Service to convert number values to text format.",
+    "license": {
+      "name": "o_O Nobody-ToldMe-About-License 0.1 BETA",
+      "url": "http://nobody-told-me-about-any-license.local"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:7766",
+      "description": "Service to make number values to text format"
+    },
+    {
+      "url": "postgresql://database:333",
+      "description": "Postgres server for basic data"
+    }
+  ],
+  "paths": {
+    "/api/numbers": {
+      "post": {
+        "summary": "Push number to stack",
+        "description": "Accepts a number and pushes it onto the stack.",
+        "operationId": "pushNumber",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "number": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": ["number"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Number successfully pushed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "number": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/numbers/pop": {
+      "post": {
+        "summary": "Pop number from stack as text",
+        "description": "Pops the latest number from the stack and returns it as text.",
+        "operationId": "popNumber",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": true,
+            "description": "Language for the text output",
+            "schema": {
+              "type": "string",
+              "enum": ["en", "lv"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Number successfully popped",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "number": {
+                          "type": "integer"
+                        },
+                        "text": {
+                          "type": "string"
+                        },
+                        "lang": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Stack is empty",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/numbers/size": {
+      "get": {
+        "summary": "Get size of the number stack",
+        "description": "Returns the current size of the number stack.",
+        "operationId": "getSize",
+        "responses": {
+          "200": {
+            "description": "Successfully retrieving stack size",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "NumberStack": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}
